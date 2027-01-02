@@ -1516,9 +1516,9 @@ typedef struct {
 #define CAN_CTLR_TTCM_Pos                       7U
 #define CAN_CTLR_TTCM_Msk                       (0x1U << CAN_CTLR_TTCM_Pos)
 #define CAN_CTLR_TTCM                           CAN_CTLR_TTCM_Msk
-#define CAN_CTLR_RESET_Pos                      15U
-#define CAN_CTLR_RESET_Msk                      (0x1U << CAN_CTLR_RESET_Pos)
-#define CAN_CTLR_RESET                          CAN_CTLR_RESET_Msk
+#define CAN_CTLR_RST_Pos                        15U
+#define CAN_CTLR_RST_Msk                        (0x1U << CAN_CTLR_RST_Pos)
+#define CAN_CTLR_RST                            CAN_CTLR_RST_Msk
 #define CAN_CTLR_DBF_Pos                        16U
 #define CAN_CTLR_DBF_Msk                        (0x1U << CAN_CTLR_DBF_Pos)
 #define CAN_CTLR_DBF                            CAN_CTLR_DBF_Msk
@@ -2168,36 +2168,27 @@ typedef struct {
 #define FLASH_CTLR_FLOCK_Pos                    15U
 #define FLASH_CTLR_FLOCK_Msk                    (0x1U << FLASH_CTLR_FLOCK_Pos)
 #define FLASH_CTLR_FLOCK                        FLASH_CTLR_FLOCK_Msk
-#define FLASH_CTLR_PAGE_PG_Pos                  16U
-#define FLASH_CTLR_PAGE_PG_Msk                  (0x1U << FLASH_CTLR_PAGE_PG_Pos)
-#define FLASH_CTLR_PAGE_PG                      FLASH_CTLR_PAGE_PG_Msk
-#define FLASH_CTLR_PAGE_ER_Pos                  17U
-#define FLASH_CTLR_PAGE_ER_Msk                  (0x1U << FLASH_CTLR_PAGE_ER_Pos)
-#define FLASH_CTLR_PAGE_ER                      FLASH_CTLR_PAGE_ER_Msk
+#define FLASH_CTLR_FTPG_Pos                     16U
+#define FLASH_CTLR_FTPG_Msk                     (0x1U << FLASH_CTLR_FTPG_Pos)
+#define FLASH_CTLR_FTPG                         FLASH_CTLR_FTPG_Msk
+#define FLASH_CTLR_FTER_Pos                     17U
+#define FLASH_CTLR_FTER_Msk                     (0x1U << FLASH_CTLR_FTER_Pos)
+#define FLASH_CTLR_FTER                         FLASH_CTLR_FTER_Msk
 #define FLASH_CTLR_BER32_Pos                    18U
 #define FLASH_CTLR_BER32_Msk                    (0x1U << FLASH_CTLR_BER32_Pos)
 #define FLASH_CTLR_BER32                        FLASH_CTLR_BER32_Msk
-#define FLASH_CTLR_BER64_Pos                    19U
-#define FLASH_CTLR_BER64_Msk                    (0x1U << FLASH_CTLR_BER64_Pos)
-#define FLASH_CTLR_BER64                        FLASH_CTLR_BER64_Msk
-#define FLASH_CTLR_PGSTART_Pos                  21U
-#define FLASH_CTLR_PGSTART_Msk                  (0x1U << FLASH_CTLR_PGSTART_Pos)
-#define FLASH_CTLR_PGSTART                      FLASH_CTLR_PGSTART_Msk
+#define FLASH_CTLR_PGSTRT_Pos                   21U
+#define FLASH_CTLR_PGSTRT_Msk                   (0x1U << FLASH_CTLR_PGSTRT_Pos)
+#define FLASH_CTLR_PGSTRT                       FLASH_CTLR_PGSTRT_Msk
 #define FLASH_CTLR_RSENACT_Pos                  22U
 #define FLASH_CTLR_RSENACT_Msk                  (0x1U << FLASH_CTLR_RSENACT_Pos)
 #define FLASH_CTLR_RSENACT                      FLASH_CTLR_RSENACT_Msk
-#define FLASH_CTLR_ENHANCEMODE_Pos              24U
-#define FLASH_CTLR_ENHANCEMODE_Msk              (0x1U << FLASH_CTLR_ENHANCEMODE_Pos)
-#define FLASH_CTLR_ENHANCEMODE                  FLASH_CTLR_ENHANCEMODE_Msk
-#define FLASH_CTLR_SCKMODE_Pos                  25U
-#define FLASH_CTLR_SCKMODE_Msk                  (0x1U << FLASH_CTLR_SCKMODE_Pos)
-#define FLASH_CTLR_SCKMODE                      FLASH_CTLR_SCKMODE_Msk
-#define FLASH_CTLR_BTPG_Pos                     29U
-#define FLASH_CTLR_BTPG_Msk                     (0x1U << FLASH_CTLR_BTPG_Pos)
-#define FLASH_CTLR_BTPG                         FLASH_CTLR_BTPG_Msk
-#define FLASH_CTLR_BTER_Pos                     30U
-#define FLASH_CTLR_BTER_Msk                     (0x1U << FLASH_CTLR_BTER_Pos)
-#define FLASH_CTLR_BTER                         FLASH_CTLR_BTER_Msk
+#define FLASH_CTLR_EHMOD_Pos                    24U
+#define FLASH_CTLR_EHMOD_Msk                    (0x1U << FLASH_CTLR_EHMOD_Pos)
+#define FLASH_CTLR_EHMOD                        FLASH_CTLR_EHMOD_Msk
+#define FLASH_CTLR_SCKMOD_Pos                   25U
+#define FLASH_CTLR_SCKMOD_Msk                   (0x1U << FLASH_CTLR_SCKMOD_Pos)
+#define FLASH_CTLR_SCKMOD                       FLASH_CTLR_SCKMOD_Msk
 
 /* FLASH_ADDR */
 #define FLASH_ADDR_FAR_Pos                      0U

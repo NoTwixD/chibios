@@ -50,7 +50,33 @@ CHIPS = {
         # file shared with the CH32V3, which has the STM32 register names and
         # extended channels that are not in this device.
         "register_files": {("dma", "v1"): "v205"},
-        "fixups": {},
+        "fixups": {
+            # RM section 32.4.4, FLASH_CTLR: the names of the manual. Bits 19, 29
+            # and 30 are reserved there.
+            ("flash", "v3", "CTLR", "PAGE_PG"): [
+                {"name": "FTPG", "description": "Fast page programming.", "bit_offset": 16, "bit_size": 1},
+            ],
+            ("flash", "v3", "CTLR", "PAGE_ER"): [
+                {"name": "FTER", "description": "Fast page erase (256 bytes).", "bit_offset": 17, "bit_size": 1},
+            ],
+            ("flash", "v3", "CTLR", "BER64"): None,
+            ("flash", "v3", "CTLR", "PGSTART"): [
+                {"name": "PGSTRT", "description": "Start of a fast page programming.", "bit_offset": 21, "bit_size": 1},
+            ],
+            ("flash", "v3", "CTLR", "ENHANCEMODE"): [
+                {"name": "EHMOD", "description": "Enhanced read mode.", "bit_offset": 24, "bit_size": 1},
+            ],
+            ("flash", "v3", "CTLR", "SCKMODE"): [
+                {"name": "SCKMOD", "description": "Flash access clock selection.", "bit_offset": 25, "bit_size": 1},
+            ],
+            ("flash", "v3", "CTLR", "BTPG"): None,
+            ("flash", "v3", "CTLR", "BTER"): None,
+            # The CAN is the one of the CH32V205, whose manual names the bit
+            # RST. The same name is used here, the driver is shared.
+            ("can", "v3", "CTLR", "RESET"): [
+                {"name": "RST", "description": "Software master reset.", "bit_offset": 15, "bit_size": 1},
+            ],
+        },
         "reg_fixups": {
             # RM section 11.3.6: there is one memory address register only, the
             # word keeps the distance between the channels.
