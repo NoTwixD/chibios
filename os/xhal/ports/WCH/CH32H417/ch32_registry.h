@@ -240,6 +240,11 @@
 #define CH32_CAN_FILTERS_SPLIT          ((28U << CAN_FCTLR_CAN3SB_Pos) |    \
                                          (14U << CAN_FCTLR_CAN2SB_Pos))
 
+/* ECDC attributes. Its bus master reaches the shared SRAM only.*/
+#define CH32_HAS_ECDC1                  TRUE
+#define CH32_ECDC1_RAM_BASE             0x20100000U
+#define CH32_ECDC1_RAM_SIZE             (512U * 1024U)
+
 /* RTC attributes.*/
 #define CH32_HAS_RTC                    TRUE
 #define CH32_RTC_BUS_CLOCK              CH32_HCLK
