@@ -162,6 +162,13 @@
  *   needs an image of the V3F at 0x08000000 that wakes it, for example
  *   `NIL-QINGKE-KERNEL-TEST` built with `make/ch32h417_v3f.make` and
  *   `USE_V5F_IMAGE=0x10000`.
+ *   That test does not set up the clocks and goes on running from the flash
+ *   while the V5F does it. This is only meant for the bring-up of the board:
+ *   in an application the V3F sets up the clocks before it wakes the V5F, and
+ *   the image of the V5F has `CH32_NO_INIT` set. `testxhal/IPC` is an example,
+ *   with messages and semaphores between the cores. Build it with
+ *   `make/ch32h417_v3f.make` and `make/ch32h417_v5f.make`, program the images
+ *   at 0x08000000 and 0x08010000 and read the results on SIOD1 at 115200.
  * - **CH32V467** is the CH32V407 with 4 or 8 MiB of PSRAM in the package. It
  *   uses the same platform, drivers and linker scripts. Define `CH32V467RE`,
  *   `CH32V467VE` or `CH32V467WE` as the MCU type. The PSRAM supply takes the
