@@ -203,6 +203,9 @@
  *          CH32V407 a 64 bits access to the non-zero wait area of the flash
  *          only works on chips whose fifth digit from the end of the lot number
  *          is above zero.
+ * @note    On the CH32H417 use 256 bits on both sides. The mixed sizes with 256
+ *          bits do not work as in table 10-1 of the reference manual, except
+ *          from 256 bits to 32 bits. Measured on the device.
  * @{
  */
 #define CH32_DMA_CFGR_RESET_VALUE   0x00000000U
