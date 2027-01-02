@@ -469,6 +469,8 @@ void spi_lld_init(void) {
   SPID4.spi       = SPI4;
   SPID4.dmarx     = NULL;
   SPID4.dmatx     = NULL;
+  SPID4.missing   = 0U;
+  chVTObjectInit(&SPID4.vt);
   SPID4.rxdmamode = CH32_DMA_CR_PL(CH32_SPI_SPI4_DMA_PRIORITY) |
                     CH32_DMA_CR_DIR_P2M |
                     CH32_DMA_CR_TCIE |

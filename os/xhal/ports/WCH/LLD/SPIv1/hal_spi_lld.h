@@ -139,7 +139,7 @@
  * @brief   SPI4 interrupt priority level setting.
  */
 #if !defined(CH32_IRQ_SPI4_PRIORITY) || defined(__DOXYGEN__)
-#define CH32_IRQ_SPI4_PRIORITY              14
+#define CH32_IRQ_SPI4_PRIORITY              6
 #endif
 
 /**
