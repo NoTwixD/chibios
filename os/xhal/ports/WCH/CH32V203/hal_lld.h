@@ -24,8 +24,8 @@
  *            signal and not a crystal.
  *          .
  *          One of the following macros must also be defined:
- *          - CH32V203C8, CH32V203K8, CH32V203G8, CH32V203C6, CH32V203K6,
- *            CH32V203G6.
+ *          - CH32V203C8, CH32V203K8, CH32V203G8, CH32V203F8, CH32V203C6,
+ *            CH32V203G6, CH32V203F6.
  *          .
  *
  * @addtogroup HAL
@@ -55,14 +55,17 @@
 #elif defined(CH32V203G8)
 #define PLATFORM_NAME           "CH32V203G8"
 
+#elif defined(CH32V203F8)
+#define PLATFORM_NAME           "CH32V203F8"
+
 #elif defined(CH32V203C6)
 #define PLATFORM_NAME           "CH32V203C6"
 
-#elif defined(CH32V203K6)
-#define PLATFORM_NAME           "CH32V203K6"
-
 #elif defined(CH32V203G6)
 #define PLATFORM_NAME           "CH32V203G6"
+
+#elif defined(CH32V203F6)
+#define PLATFORM_NAME           "CH32V203F6"
 
 #else
 #error "CH32V203 device not specified"
