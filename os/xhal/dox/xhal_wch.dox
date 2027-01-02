@@ -774,6 +774,10 @@
  * the MCU, they are brought to the header P1. Connect LED1 to PA0 to see it
  * blink, in the demo and in the tests. No test needs the key.
  *
+ * `testxhal/ETH` needs a network with a DHCP server. It sends up to five
+ * DHCP discovers and does not take the offered address. The LED blinks slowly
+ * when an offer is received, the result is also in `eth_test_result`.
+ *
  * The demo also builds for the MoriAteliers CH32V407RE board, fitted with the
  * LQFP64 CH32V407RET6. The console is on the same pads, the LED which blinks
  * is the green one of the Ethernet connector on PD15:
