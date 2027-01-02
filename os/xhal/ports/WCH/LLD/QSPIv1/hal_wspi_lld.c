@@ -40,9 +40,9 @@
 /* DMA requests for each word instead of each byte.*/
 #define QSPI_CR_FTHRES_WORD     (3U << QSPI_CR_FTHRES_Pos)
 
-/* Time limit of an abort, one millisecond. It is also done by the interrupt
+/* Time limit of an abort, in microseconds. It is also done by the interrupt
    handlers, they must not wait forever.*/
-#define QSPI_ABORT_TIMEOUT      (CH32_HCLK / 1000U)
+#define QSPI_ABORT_TIMEOUT      1000U
 
 /* Time limit for the DMA to empty the FIFO, in reads of its counter.*/
 #define QSPI_DRAIN_MAX_READS    10000U
