@@ -471,7 +471,9 @@
  *   a timeout stop the driver and start it again. A slave that was interrupted
  *   in a read can hold SDA low, then every transfer returns `HAL_RET_HW_BUSY`.
  *   Stop the driver, make SCL an output and clock it up to nine times until SDA
- *   is high, then set the pads back and start the driver.
+ *   is high, then set the pads back and start the driver. `testxhal/I2C`
+ *   looks for the devices on the bus and reads from the first one, the pads are
+ *   in each `portab.h`.
  * - **EFLv2 on CH592, CH587W, CH572 and CH570** drives the code flash as
  *   EFLD1 and the data flash of the CH592 and CH587W as EFLD2. It has not
  *   been tried on the CH585. Sectors have 4 KiB. The CPU sees
