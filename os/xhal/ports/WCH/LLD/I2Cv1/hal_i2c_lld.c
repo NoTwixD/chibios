@@ -74,6 +74,16 @@ hal_i2c_driver_c I2CD1;
 hal_i2c_driver_c I2CD2;
 #endif
 
+/** @brief I2C3 driver identifier.*/
+#if CH32_I2C_USE_I2C3 || defined(__DOXYGEN__)
+hal_i2c_driver_c I2CD3;
+#endif
+
+/** @brief I2C4 driver identifier.*/
+#if CH32_I2C_USE_I2C4 || defined(__DOXYGEN__)
+hal_i2c_driver_c I2CD4;
+#endif
+
 /*===========================================================================*/
 /* Driver local variables and types.                                         */
 /*===========================================================================*/
@@ -404,6 +414,30 @@ void i2c_lld_init(void) {
   I2CD2.txdmamode = CH32_DMA_CR_PL(CH32_I2C_I2C2_DMA_PRIORITY) |
                     CH32_DMA_CR_DIR_M2P | DMAMODE_COMMON;
 #endif
+
+#if CH32_I2C_USE_I2C3
+  i2cObjectInit(&I2CD3);
+  I2CD3.i2c       = (I2C_TypeDef *)CH32_I2C3_BASE;
+  I2CD3.clock     = CH32_I2C3_CLOCK;
+  I2CD3.dmarx     = NULL;
+  I2CD3.dmatx     = NULL;
+  I2CD3.rxdmamode = CH32_DMA_CR_PL(CH32_I2C_I2C3_DMA_PRIORITY) |
+                    CH32_DMA_CR_DIR_P2M | DMAMODE_COMMON;
+  I2CD3.txdmamode = CH32_DMA_CR_PL(CH32_I2C_I2C3_DMA_PRIORITY) |
+                    CH32_DMA_CR_DIR_M2P | DMAMODE_COMMON;
+#endif
+
+#if CH32_I2C_USE_I2C4
+  i2cObjectInit(&I2CD4);
+  I2CD4.i2c       = (I2C_TypeDef *)CH32_I2C4_BASE;
+  I2CD4.clock     = CH32_I2C4_CLOCK;
+  I2CD4.dmarx     = NULL;
+  I2CD4.dmatx     = NULL;
+  I2CD4.rxdmamode = CH32_DMA_CR_PL(CH32_I2C_I2C4_DMA_PRIORITY) |
+                    CH32_DMA_CR_DIR_P2M | DMAMODE_COMMON;
+  I2CD4.txdmamode = CH32_DMA_CR_PL(CH32_I2C_I2C4_DMA_PRIORITY) |
+                    CH32_DMA_CR_DIR_M2P | DMAMODE_COMMON;
+#endif
 }
 
 /**
@@ -459,6 +493,34 @@ msg_t i2c_lld_start(hal_i2c_driver_c *i2cp) {
   }
 #endif
 
+#if CH32_I2C_USE_I2C3
+  else if (&I2CD3 == i2cp) {
+    msg = i2c_lld_get_dma(i2cp,
+                          CH32_I2C3_RX_DMA_STREAM,
+                          CH32_I2C3_TX_DMA_STREAM,
+                          CH32_IRQ_I2C3_PRIORITY);
+    if (msg != HAL_RET_SUCCESS) {
+      return msg;
+    }
+    rccEnableI2C3(true);
+    rccResetI2C3();
+  }
+#endif
+
+#if CH32_I2C_USE_I2C4
+  else if (&I2CD4 == i2cp) {
+    msg = i2c_lld_get_dma(i2cp,
+                          CH32_I2C4_RX_DMA_STREAM,
+                          CH32_I2C4_TX_DMA_STREAM,
+                          CH32_IRQ_I2C4_PRIORITY);
+    if (msg != HAL_RET_SUCCESS) {
+      return msg;
+    }
+    rccEnableI2C4(true);
+    rccResetI2C4();
+  }
+#endif
+
   else {
     chDbgAssert(false, "invalid I2C instance");
     return HAL_RET_CONFIG_ERROR;
@@ -509,6 +571,18 @@ void i2c_lld_stop(hal_i2c_driver_c *i2cp) {
 #if CH32_I2C_USE_I2C2
   else if (&I2CD2 == i2cp) {
     rccDisableI2C2();
+  }
+#endif
+
+#if CH32_I2C_USE_I2C3
+  else if (&I2CD3 == i2cp) {
+    rccDisableI2C3();
+  }
+#endif
+
+#if CH32_I2C_USE_I2C4
+  else if (&I2CD4 == i2cp) {
+    rccDisableI2C4();
   }
 #endif
 

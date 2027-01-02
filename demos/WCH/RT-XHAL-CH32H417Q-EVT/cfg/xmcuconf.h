@@ -80,6 +80,10 @@
 #define CH32_IRQ_ETH_PRIORITY               14
 #define CH32_IRQ_QSPI1_PRIORITY             14
 #define CH32_IRQ_QSPI2_PRIORITY             14
+#define CH32_IRQ_I2C1_PRIORITY              10
+#define CH32_IRQ_I2C2_PRIORITY              10
+#define CH32_IRQ_I2C3_PRIORITY              10
+#define CH32_IRQ_I2C4_PRIORITY              10
 #define CH32_IRQ_USART1_PRIORITY            14
 #define CH32_IRQ_USART2_PRIORITY            14
 #define CH32_IRQ_USART3_PRIORITY            14
@@ -156,6 +160,14 @@
 #define CH32_GPT_USE_TIM10                  FALSE
 #define CH32_GPT_USE_TIM11                  FALSE
 #define CH32_GPT_USE_TIM12                  FALSE
+
+/*
+ * I2C driver system settings.
+ */
+#define CH32_I2C_USE_I2C1                   FALSE
+#define CH32_I2C_USE_I2C2                   FALSE
+#define CH32_I2C_USE_I2C3                   FALSE
+#define CH32_I2C_USE_I2C4                   FALSE
 
 /*
  * I2S driver system settings.

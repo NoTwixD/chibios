@@ -263,6 +263,47 @@
 #define CH32_SDIO_BUFFERS_ATTR          __attribute__((section(".shared")))
 #endif
 
+/* I2C attributes. The default DMA streams of I2C3 and I2C4 are the ones of I2C1
+   and I2C2, they have to be changed in order to use the units together.*/
+#define CH32_I2C_HAS_RTR                TRUE
+#define CH32_I2C_HAS_SMBUS              TRUE
+#define CH32_HAS_I2C1                   TRUE
+#define CH32_I2C1_BASE                  I2C1_BASE
+#define CH32_I2C1_CLOCK                 CH32_PCLK1
+#if !defined(CH32_I2C1_RX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C1_RX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(1, 7, 74)
+#endif
+#if !defined(CH32_I2C1_TX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C1_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(1, 8, 73)
+#endif
+#define CH32_HAS_I2C2                   TRUE
+#define CH32_I2C2_BASE                  I2C2_BASE
+#define CH32_I2C2_CLOCK                 CH32_PCLK1
+#if !defined(CH32_I2C2_RX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C2_RX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 7, 76)
+#endif
+#if !defined(CH32_I2C2_TX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C2_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 8, 75)
+#endif
+#define CH32_HAS_I2C3                   TRUE
+#define CH32_I2C3_BASE                  I2C3_BASE
+#define CH32_I2C3_CLOCK                 CH32_PCLK1
+#if !defined(CH32_I2C3_RX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C3_RX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(1, 7, 78)
+#endif
+#if !defined(CH32_I2C3_TX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C3_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(1, 8, 77)
+#endif
+#define CH32_HAS_I2C4                   TRUE
+#define CH32_I2C4_BASE                  I2C4_BASE
+#define CH32_I2C4_CLOCK                 CH32_PCLK2
+#if !defined(CH32_I2C4_RX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C4_RX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 7, 80)
+#endif
+#if !defined(CH32_I2C4_TX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_I2C4_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 8, 79)
+#endif
+
 /* IWDG attributes.*/
 #define CH32_HAS_IWDG                   TRUE
 #define CH32_IWDG_CLOCK                 CH32_LSICLK
