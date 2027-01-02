@@ -149,9 +149,11 @@
  *   memory in 512 / 200 or 576 / 136 KiB. Set it with the programming tool and
  *   use `CH32V407xE.ld` or `CH32V407xE_RAM136k.ld`. An image linked with the
  *   second script also runs with the first split as long as it takes less than
- *   512 KiB of flash. `ch32_clock_init()` halts with `ramsize` if the image is
- *   linked for RAM that the device has given to the flash. The flash above the
- *   zero wait part, up to 992 KiB, is not in the linker scripts.
+ *   512 KiB of flash. The CH32V407KEU6 has 480 KiB of flash and 200 KiB of
+ *   RAM, use `CH32V407KE.ld` for it. `ch32_clock_init()` halts with `ramsize`
+ *   if the image is linked for RAM that the device has given to the flash. The
+ *   flash above the zero wait part, up to 992 KiB, is not in the linker
+ *   scripts.
  * - **CH32H417** has two cores, a V3F and a V5F, each one with its own image
  *   and its own copy of the HAL. The V3F starts after a reset and wakes the
  *   V5F. One of them sets up the clocks and the pads, the other image is built
@@ -794,7 +796,7 @@
  * | Device document | Where to look |
  * |-----------------|---------------|
  * | [CH32V205 reference manual](https://github.com/ch32-riscv-ug/CH32V205) | Clocks 3, PFIC 9, GPIO 10, USART 17, USBHS 22, CAN 25, flash 27 |
- * | [CH32V407 reference manual](https://github.com/ch32-riscv-ug/CH32V407) | Clocks 3, PFIC 9, GPIO 10, flash 32 |
+ * | [CH32V407 reference manual](https://github.com/ch32-riscv-ug/CH32V407) | Clocks 3, PFIC 9, GPIO 10, USART 17, flash 32 |
  * | [CH32H417 reference manual](https://github.com/ch32-riscv-ug/CH32H417) | Clocks 3, PFIC 4, RTC 6, GPIO 9, flash 46 |
  * | [CH32X035 reference manual](https://github.com/openwch/ch32x035) | Clocks 3, PFIC 7, GPIO 8, USART 14, USBFS 18, flash 20 |
  * | [CH592](https://github.com/openwch/ch592) and [CH572/CH570](https://github.com/openwch/ch570) datasheets | Interrupts 3, safe access 4.2, GPIO 7, UART 9, USBFS 17 (CH592), 16 (CH572/CH570) |
