@@ -38,6 +38,27 @@ reference manual location that justifies it.
 import sys, os, re, subprocess, yaml
 
 CHIPS = {
+    "ch32v203": {
+        # The superset of the CH32V20x_D6 class of the vendor header: the
+        # CH32V203 with up to 64 KB of flash. The CH32V203RB and the CH32V208
+        # are other dies.
+        "chip": "CH32V203C8T6",
+        "name": "CH32V203",
+        "skip_kinds": set(),
+        # RM sections 11.3.1 to 11.3.6: the DMA has eight channels, 20 bytes
+        # apart, and the register names of the CH32V205 file. The data uses a
+        # file shared with the CH32V3, which has the STM32 register names and
+        # extended channels that are not in this device.
+        "register_files": {("dma", "v1"): "v205"},
+        "fixups": {},
+        "reg_fixups": {
+            # RM section 11.3.6: there is one memory address register only, the
+            # word keeps the distance between the channels.
+            ("dma", "v205", "CH", "M1ADDR"): {"name": "RESERVED", "access": "Read",
+                                              "description": "Reserved."},
+        },
+        "extra_fields": {},
+    },
     "ch32v205": {
         "chip": "CH32V205VCT6",              # The superset package.
         "name": "CH32V205",
@@ -152,6 +173,17 @@ CHIPS = {
             # X035 RM section 20.3.5, FLASH_CTLR: bits 4:3 are reserved, there
             # is no option byte programming bit; WCH's header has none either.
             ("flash", "x0", "CTLR", "OBPG"): None,
+            # The data has the low four bits only. WCH's driver clears bits
+            # 8:0, its codes for the dividers set the bits above the low four
+            # too; the watchdog bits are the ones of WCH's header.
+            ("adc", "x0", "CTLR3", "CLK_DIV"): [
+                {"name": "CLK_DIV", "description": "Clock divider and duty cycle.", "bit_offset": 0, "bit_size": 9},
+                {"name": "AWD_SCAN", "description": "Analog watchdog scan enable.", "bit_offset": 9, "bit_size": 1},
+                {"name": "AWD0_RST_EN", "description": "Watchdog 0 reset enable.", "bit_offset": 12, "bit_size": 1},
+                {"name": "AWD1_RST_EN", "description": "Watchdog 1 reset enable.", "bit_offset": 13, "bit_size": 1},
+                {"name": "AWD2_RST_EN", "description": "Watchdog 2 reset enable.", "bit_offset": 14, "bit_size": 1},
+                {"name": "AWD3_RST_EN", "description": "Watchdog 3 reset enable.", "bit_offset": 15, "bit_size": 1},
+            ],
         },
         "reg_fixups": {
             # X035 RM sections 11.2 and 11.3: IDATAR1, 0x4001243C, is also the touch key
@@ -290,6 +322,8 @@ REG_FIXUPS = prof["reg_fixups"]
 EXTRA_FIELDS = prof["extra_fields"]
 EXTRA_REGS = prof.get("extra_regs", {})
 EXTRA_PERIPHS = prof.get("extra_periphs", [])
+# (kind, version) -> version of the register file to be used in its place.
+REGISTER_FILES = prof.get("register_files", {})
 
 # The revision of ch32-data, recorded in the header.
 try:
@@ -315,6 +349,10 @@ core = chip["cores"][0]
 periphs = list(core.get("peripherals") or [])
 for inc in core["include_peripherals"]:
     periphs += load(os.path.normpath(os.path.join(data, "chips", inc))) or []
+for p in periphs:
+    r = p.get("registers")
+    if r and (r["kind"], r["version"]) in REGISTER_FILES:
+        r["version"] = REGISTER_FILES[(r["kind"], r["version"])]
 irqs = load(os.path.normpath(os.path.join(data, "chips", core["include_interrupts"])))
 
 regs = {}                                # (kind, version) -> yaml

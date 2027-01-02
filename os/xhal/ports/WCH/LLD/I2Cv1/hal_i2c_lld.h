@@ -83,6 +83,24 @@
 #endif
 
 /**
+ * @brief   I2CD3 driver enable switch.
+ * @details If set to @p TRUE the support for I2C3 is included.
+ * @note    The default is @p FALSE.
+ */
+#if !defined(CH32_I2C_USE_I2C3) || defined(__DOXYGEN__)
+#define CH32_I2C_USE_I2C3                   FALSE
+#endif
+
+/**
+ * @brief   I2CD4 driver enable switch.
+ * @details If set to @p TRUE the support for I2C4 is included.
+ * @note    The default is @p FALSE.
+ */
+#if !defined(CH32_I2C_USE_I2C4) || defined(__DOXYGEN__)
+#define CH32_I2C_USE_I2C4                   FALSE
+#endif
+
+/**
  * @brief   I2C1 DMA priority (0..3|lowest..highest).
  */
 #if !defined(CH32_I2C_I2C1_DMA_PRIORITY) || defined(__DOXYGEN__)
@@ -94,6 +112,20 @@
  */
 #if !defined(CH32_I2C_I2C2_DMA_PRIORITY) || defined(__DOXYGEN__)
 #define CH32_I2C_I2C2_DMA_PRIORITY          1
+#endif
+
+/**
+ * @brief   I2C3 DMA priority (0..3|lowest..highest).
+ */
+#if !defined(CH32_I2C_I2C3_DMA_PRIORITY) || defined(__DOXYGEN__)
+#define CH32_I2C_I2C3_DMA_PRIORITY          1
+#endif
+
+/**
+ * @brief   I2C4 DMA priority (0..3|lowest..highest).
+ */
+#if !defined(CH32_I2C_I2C4_DMA_PRIORITY) || defined(__DOXYGEN__)
+#define CH32_I2C_I2C4_DMA_PRIORITY          1
 #endif
 
 /**
@@ -130,6 +162,16 @@
 #error "CH32_I2C2_xxx attributes not defined in registry"
 #endif
 
+#if CH32_I2C_USE_I2C3 &&                                                    \
+    (!defined(CH32_I2C3_BASE) || !defined(CH32_I2C3_CLOCK))
+#error "CH32_I2C3_xxx attributes not defined in registry"
+#endif
+
+#if CH32_I2C_USE_I2C4 &&                                                    \
+    (!defined(CH32_I2C4_BASE) || !defined(CH32_I2C4_CLOCK))
+#error "CH32_I2C4_xxx attributes not defined in registry"
+#endif
+
 /* IP instances check.*/
 #if CH32_I2C_USE_I2C1 && (CH32_HAS_I2C1 == FALSE)
 #error "I2C1 not present in the selected device"
@@ -139,7 +181,16 @@
 #error "I2C2 not present in the selected device"
 #endif
 
-#if !CH32_I2C_USE_I2C1 && !CH32_I2C_USE_I2C2
+#if CH32_I2C_USE_I2C3 && !CH32_HAS_I2C3
+#error "I2C3 not present in the selected device"
+#endif
+
+#if CH32_I2C_USE_I2C4 && !CH32_HAS_I2C4
+#error "I2C4 not present in the selected device"
+#endif
+
+#if !CH32_I2C_USE_I2C1 && !CH32_I2C_USE_I2C2 &&                             \
+    !CH32_I2C_USE_I2C3 && !CH32_I2C_USE_I2C4
 #error "I2C driver activated but no I2C peripheral assigned"
 #endif
 
@@ -152,6 +203,14 @@
 #error "CH32_I2C2_CLOCK below the minimum (4MHz)"
 #endif
 
+#if CH32_I2C_USE_I2C3 && (CH32_I2C3_CLOCK < 4000000U)
+#error "CH32_I2C3_CLOCK below the minimum (4MHz)"
+#endif
+
+#if CH32_I2C_USE_I2C4 && (CH32_I2C4_CLOCK < 4000000U)
+#error "CH32_I2C4_CLOCK below the minimum (4MHz)"
+#endif
+
 /* DMA priority checks.*/
 #if CH32_I2C_USE_I2C1 &&                                                    \
     !CH32_DMA_IS_VALID_PRIORITY(CH32_I2C_I2C1_DMA_PRIORITY)
@@ -161,6 +220,16 @@
 #if CH32_I2C_USE_I2C2 &&                                                    \
     !CH32_DMA_IS_VALID_PRIORITY(CH32_I2C_I2C2_DMA_PRIORITY)
 #error "Invalid DMA priority assigned to I2C2"
+#endif
+
+#if CH32_I2C_USE_I2C3 &&                                                    \
+    !CH32_DMA_IS_VALID_PRIORITY(CH32_I2C_I2C3_DMA_PRIORITY)
+#error "Invalid DMA priority assigned to I2C3"
+#endif
+
+#if CH32_I2C_USE_I2C4 &&                                                    \
+    !CH32_DMA_IS_VALID_PRIORITY(CH32_I2C_I2C4_DMA_PRIORITY)
+#error "Invalid DMA priority assigned to I2C4"
 #endif
 
 #if !defined(CH32_DMA_REQUIRED)
@@ -219,6 +288,14 @@ extern hal_i2c_driver_c I2CD1;
 
 #if CH32_I2C_USE_I2C2 && !defined(__DOXYGEN__)
 extern hal_i2c_driver_c I2CD2;
+#endif
+
+#if CH32_I2C_USE_I2C3 && !defined(__DOXYGEN__)
+extern hal_i2c_driver_c I2CD3;
+#endif
+
+#if CH32_I2C_USE_I2C4 && !defined(__DOXYGEN__)
+extern hal_i2c_driver_c I2CD4;
 #endif
 
 #ifdef __cplusplus

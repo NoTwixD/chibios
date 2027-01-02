@@ -104,6 +104,7 @@
 #define CH32_IRQ_DAC1_PRIORITY              ${doc.CH32_IRQ_DAC1_PRIORITY!"6"}
 #define CH32_IRQ_ETH_PRIORITY               ${doc.CH32_IRQ_ETH_PRIORITY!"6"}
 #define CH32_IRQ_I2C1_PRIORITY              ${doc.CH32_IRQ_I2C1_PRIORITY!"6"}
+#define CH32_IRQ_SDIO_PRIORITY              ${doc.CH32_IRQ_SDIO_PRIORITY!"6"}
 #define CH32_IRQ_USART1_PRIORITY            ${doc.CH32_IRQ_USART1_PRIORITY!"6"}
 #define CH32_IRQ_USART2_PRIORITY            ${doc.CH32_IRQ_USART2_PRIORITY!"6"}
 #define CH32_IRQ_USART3_PRIORITY            ${doc.CH32_IRQ_USART3_PRIORITY!"6"}
@@ -198,6 +199,18 @@
 #define CH32_PWM_USE_TIM8                   ${doc.CH32_PWM_USE_TIM8!"FALSE"}
 
 /*
+ * SDC driver system settings.
+ */
+#define CH32_SDC_USE_SDIO                   ${doc.CH32_SDC_USE_SDIO!"FALSE"}
+#define CH32_SDC_SDIO_UNALIGNED_SUPPORT     ${doc.CH32_SDC_SDIO_UNALIGNED_SUPPORT!"TRUE"}
+#define CH32_SDC_SDIO_WRITE_TIMEOUT         ${doc.CH32_SDC_SDIO_WRITE_TIMEOUT!"1000"}
+#define CH32_SDC_SDIO_READ_TIMEOUT          ${doc.CH32_SDC_SDIO_READ_TIMEOUT!"1000"}
+#define CH32_SDC_SDIO_CLOCK_DELAY           ${doc.CH32_SDC_SDIO_CLOCK_DELAY!"10"}
+#define CH32_SDC_SDIO_PWRSAV                ${doc.CH32_SDC_SDIO_PWRSAV!"TRUE"}
+#define CH32_SDC_SDIO_NEGEDGE               ${doc.CH32_SDC_SDIO_NEGEDGE!"TRUE"}
+#define CH32_SDC_SDIO_DMA_PRIORITY          ${doc.CH32_SDC_SDIO_DMA_PRIORITY!"3"}
+
+/*
  * SIO driver system settings.
  */
 #define CH32_SIO_USE_USART1                 ${doc.CH32_SIO_USE_USART1!"FALSE"}
@@ -210,6 +223,13 @@
 #define CH32_SIO_USE_USART8                 ${doc.CH32_SIO_USE_USART8!"FALSE"}
 #define CH32_SIO_USE_USART9                 ${doc.CH32_SIO_USE_USART9!"FALSE"}
 #define CH32_SIO_USE_USART10                ${doc.CH32_SIO_USE_USART10!"FALSE"}
+
+/*
+ * EFL driver system settings.
+ */
+#define CH32_EFL_REWRITABLE                 ${doc.CH32_EFL_REWRITABLE!"FALSE"}
+#define CH32_EFL_PROGRAM_TIMEOUT_US         ${doc.CH32_EFL_PROGRAM_TIMEOUT_US!"25000U"}
+#define CH32_EFL_ERASE_TIMEOUT_US           ${doc.CH32_EFL_ERASE_TIMEOUT_US!"75000U"}
 
 /*
  * I2S driver system settings.

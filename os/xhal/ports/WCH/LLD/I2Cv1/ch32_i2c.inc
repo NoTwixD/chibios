@@ -48,6 +48,24 @@
 #endif
 #endif
 
+#if HAL_USE_I2C && CH32_I2C_USE_I2C3
+#if !defined(CH32_IRQ_I2C3_PRIORITY)
+#error "CH32_IRQ_I2C3_PRIORITY not defined in xmcuconf.h"
+#endif
+#if !CH_IRQ_IS_VALID_KERNEL_PRIORITY(CH32_IRQ_I2C3_PRIORITY)
+#error "Invalid IRQ priority assigned to CH32_IRQ_I2C3_PRIORITY"
+#endif
+#endif
+
+#if HAL_USE_I2C && CH32_I2C_USE_I2C4
+#if !defined(CH32_IRQ_I2C4_PRIORITY)
+#error "CH32_IRQ_I2C4_PRIORITY not defined in xmcuconf.h"
+#endif
+#if !CH_IRQ_IS_VALID_KERNEL_PRIORITY(CH32_IRQ_I2C4_PRIORITY)
+#error "Invalid IRQ priority assigned to CH32_IRQ_I2C4_PRIORITY"
+#endif
+#endif
+
 /*===========================================================================*/
 /* Driver exported variables.                                                */
 /*===========================================================================*/
@@ -70,6 +88,14 @@ static inline void ch32_i2c_irq_init(void) {
   pficEnableVector(CH32_I2C2_EVENT_NUMBER, CH32_IRQ_I2C2_PRIORITY);
   pficEnableVector(CH32_I2C2_ERROR_NUMBER, CH32_IRQ_I2C2_PRIORITY);
 #endif
+#if HAL_USE_I2C && CH32_I2C_USE_I2C3
+  pficEnableVector(CH32_I2C3_EVENT_NUMBER, CH32_IRQ_I2C3_PRIORITY);
+  pficEnableVector(CH32_I2C3_ERROR_NUMBER, CH32_IRQ_I2C3_PRIORITY);
+#endif
+#if HAL_USE_I2C && CH32_I2C_USE_I2C4
+  pficEnableVector(CH32_I2C4_EVENT_NUMBER, CH32_IRQ_I2C4_PRIORITY);
+  pficEnableVector(CH32_I2C4_ERROR_NUMBER, CH32_IRQ_I2C4_PRIORITY);
+#endif
 }
 
 static inline void ch32_i2c_irq_deinit(void) {
@@ -81,6 +107,14 @@ static inline void ch32_i2c_irq_deinit(void) {
 #if HAL_USE_I2C && CH32_I2C_USE_I2C2
   pficDisableVector(CH32_I2C2_EVENT_NUMBER);
   pficDisableVector(CH32_I2C2_ERROR_NUMBER);
+#endif
+#if HAL_USE_I2C && CH32_I2C_USE_I2C3
+  pficDisableVector(CH32_I2C3_EVENT_NUMBER);
+  pficDisableVector(CH32_I2C3_ERROR_NUMBER);
+#endif
+#if HAL_USE_I2C && CH32_I2C_USE_I2C4
+  pficDisableVector(CH32_I2C4_EVENT_NUMBER);
+  pficDisableVector(CH32_I2C4_ERROR_NUMBER);
 #endif
 }
 
@@ -147,6 +181,70 @@ CH_IRQ_HANDLER(CH32_I2C2_ERROR_HANDLER) {
   CH_IRQ_PROLOGUE();
 
   i2c_lld_serve_error_interrupt(&I2CD2);
+
+  CH_IRQ_EPILOGUE();
+}
+#endif
+
+#if (HAL_USE_I2C && CH32_I2C_USE_I2C3) || defined(__DOXYGEN__)
+/**
+ * @brief   I2C3 event interrupt handler.
+ *
+ * @isr
+ */
+CH_IRQ_HANDLER(CH32_I2C3_EVENT_HANDLER) {
+
+  CH_IRQ_PROLOGUE();
+
+  i2c_lld_serve_event_interrupt(&I2CD3);
+
+  CH_IRQ_EPILOGUE();
+}
+#endif
+
+#if (HAL_USE_I2C && CH32_I2C_USE_I2C3) || defined(__DOXYGEN__)
+/**
+ * @brief   I2C3 error interrupt handler.
+ *
+ * @isr
+ */
+CH_IRQ_HANDLER(CH32_I2C3_ERROR_HANDLER) {
+
+  CH_IRQ_PROLOGUE();
+
+  i2c_lld_serve_error_interrupt(&I2CD3);
+
+  CH_IRQ_EPILOGUE();
+}
+#endif
+
+#if (HAL_USE_I2C && CH32_I2C_USE_I2C4) || defined(__DOXYGEN__)
+/**
+ * @brief   I2C4 event interrupt handler.
+ *
+ * @isr
+ */
+CH_IRQ_HANDLER(CH32_I2C4_EVENT_HANDLER) {
+
+  CH_IRQ_PROLOGUE();
+
+  i2c_lld_serve_event_interrupt(&I2CD4);
+
+  CH_IRQ_EPILOGUE();
+}
+#endif
+
+#if (HAL_USE_I2C && CH32_I2C_USE_I2C4) || defined(__DOXYGEN__)
+/**
+ * @brief   I2C4 error interrupt handler.
+ *
+ * @isr
+ */
+CH_IRQ_HANDLER(CH32_I2C4_ERROR_HANDLER) {
+
+  CH_IRQ_PROLOGUE();
+
+  i2c_lld_serve_error_interrupt(&I2CD4);
 
   CH_IRQ_EPILOGUE();
 }

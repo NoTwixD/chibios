@@ -55,6 +55,18 @@
 #define CH5_GPIO_SOFT_EDGES         TRUE
 #define CH5_GPIOB_IRQ_MASK          0x00FFFFU
 
+/* Embedded flash attributes. The data flash follows the code flash in the
+   same memory. The driver has not been tried on the CH585.*/
+#if defined(CH587W)
+#define CH5_HAS_EFL                 TRUE
+#define CH5_CODE_FLASH_SIZE         (960U * 1024U)
+#define CH5_HAS_DATA_FLASH          TRUE
+#define CH5_DATA_FLASH_BASE         0xF0000U
+#define CH5_DATA_FLASH_SIZE         (32U * 1024U)
+#else
+#define CH5_HAS_EFL                 FALSE
+#endif
+
 /* UART attributes. The FIFOs of the other units have 8 bytes.*/
 #define CH5_HAS_UART0               TRUE
 #define CH5_HAS_UART1               TRUE
@@ -64,6 +76,18 @@
 #define CH5_UART0_FIFO_SIZE         32U
 #else
 #define CH5_UART0_FIFO_SIZE         8U
+#endif
+
+/* SPI attributes. The pads are PA12 to PA15, as SCS, SCK, MOSI and MISO. The
+   type selects the register layout. The driver has not been tried on the
+   CH585.*/
+#if defined(CH587W)
+#define CH5_HAS_SPI0                TRUE
+#define CH5_SPI_TYPE                587U
+#define CH5_SPI0_SCS_PAD            12U
+#define CH5_SPI_SRAM_SIZE           (256U * 1024U)
+#else
+#define CH5_HAS_SPI0                FALSE
 #endif
 
 /* Radio attributes. The type selects the register layout and the settings,
@@ -77,6 +101,13 @@
 #define CH5_RADIO_TYPE              585U
 #endif
 #define CH5_RADIO_RAM_BASE          0x20000000U
+
+/* Watchdog attributes. The driver has not been tried on the CH585.*/
+#if defined(CH587W)
+#define CH5_HAS_WDOG                TRUE
+#else
+#define CH5_HAS_WDOG                FALSE
+#endif
 /** @} */
 
 #endif /* CH5_REGISTRY_H */
