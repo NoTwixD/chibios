@@ -245,6 +245,19 @@
 #define CH32_RTC_BUS_CLOCK              CH32_HCLK
 #define CH32_RTC_ALARM_EXTI             17
 
+/* SDIO attributes. Part of the pins are powered by VIO18, whose voltage after
+   the reset depends on the board and is set in PWR, the cards need 3.3V. All
+   the DMA streams are used by defaults of other drivers, this one is shared with
+   the second DAC channel.*/
+#define CH32_HAS_SDIO                   TRUE
+#define CH32_SDIO_CLOCK                 CH32_HCLK
+#if !defined(CH32_SDIO_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_SDIO_DMA_STREAM            CH32_DMA_STREAM_ID_REQ(2, 6, 111)
+#endif
+#if RISCV_QINGKE_STK_INDEX == 1
+#define CH32_SDIO_BUFFERS_ATTR          __attribute__((section(".shared")))
+#endif
+
 /* IWDG attributes.*/
 #define CH32_HAS_IWDG                   TRUE
 #define CH32_IWDG_CLOCK                 CH32_LSICLK

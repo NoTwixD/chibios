@@ -75,6 +75,7 @@
 #define CH32_IRQ_CAN2_PRIORITY              14
 #define CH32_IRQ_CAN3_PRIORITY              14
 #define CH32_IRQ_RTC_PRIORITY               14
+#define CH32_IRQ_SDIO_PRIORITY              14
 #define CH32_IRQ_ETH_PRIORITY               14
 #define CH32_IRQ_USART1_PRIORITY            14
 #define CH32_IRQ_USART2_PRIORITY            14
@@ -189,6 +190,18 @@
  * ST driver system settings.
  */
 #define QINGKE_ST_IRQ_PRIORITY              13
+
+/*
+ * SDC driver system settings.
+ */
+#define CH32_SDC_USE_SDIO                   FALSE
+#define CH32_SDC_SDIO_UNALIGNED_SUPPORT     TRUE
+#define CH32_SDC_SDIO_WRITE_TIMEOUT         1000
+#define CH32_SDC_SDIO_READ_TIMEOUT          1000
+#define CH32_SDC_SDIO_CLOCK_DELAY           10
+#define CH32_SDC_SDIO_PWRSAV                TRUE
+#define CH32_SDC_SDIO_NEGEDGE               TRUE
+#define CH32_SDC_SDIO_DMA_PRIORITY          3
 
 /*
  * SIO driver system settings.
