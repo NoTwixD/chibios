@@ -33,6 +33,9 @@
  * @name    CH32X035 capabilities
  * @{
  */
+/* Cores attributes.*/
+#define CH32_HAS_DUAL_CORE                  FALSE
+
 /* GPIO attributes. Ports of 24 pads, the number of pads bonded out
    depends on the package.*/
 #define CH32_HAS_GPIOA                      TRUE
@@ -86,6 +89,7 @@
 /* DMA attributes. There is no request multiplexer, each peripheral request is
    wired to one channel, all the requests of a channel are in OR.*/
 #define CH32_DMA_HAS_EXTEM                  FALSE
+#define CH32_DMA_HAS_MUX                    FALSE
 #define CH32_DMA1_NUM_CHANNELS              8
 #define CH32_DMA2_NUM_CHANNELS              0
 
@@ -127,6 +131,10 @@
 #define CH32_FLASH_PAGE_SIZE                256U
 #define CH32_FLASH_SECTOR_SIZE              1024U
 #define CH32_HSI_ALWAYS_ON                  TRUE
+
+/* WDG attributes. There is no low speed oscillator, the unit divides the HSI.*/
+#define CH32_HAS_IWDG                       TRUE
+#define CH32_IWDG_CLOCK                     (CH32_HSICLK / 1024U)
 /** @} */
 
 #endif /* CH32_REGISTRY_H */

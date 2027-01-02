@@ -33,6 +33,9 @@
  * @name    CH32V407 capabilities
  * @{
  */
+/* Cores attributes.*/
+#define CH32_HAS_DUAL_CORE                  FALSE
+
 /* Flash attributes, the zero wait and the slow parts together. The address is
    the one of the memory, FLASH_BASE in the device header is the one of the
    registers.*/
@@ -52,6 +55,8 @@
 #define CH32_HAS_GPIOD                      TRUE
 #define CH32_HAS_GPIOE                      TRUE
 #define CH32_GPIO_HAS_AFR                   FALSE
+#define CH32_GPIO_HAS_SPEED                 FALSE
+#define CH32_EXTI_LINES_PER_CR              4U
 
 /* USART attributes. USART1 is on the PB2 bus, all the others on PB1. The
    CH32V407KEU6 does not have USART4, USART6 and USART10.*/
@@ -92,6 +97,7 @@
    wired to one channel, all the requests of a channel are in OR. The channels
    from 8 on are extended channels, with their own flags registers.*/
 #define CH32_DMA_HAS_EXTEM                  TRUE
+#define CH32_DMA_HAS_MUX                    FALSE
 #define CH32_DMA1_NUM_CHANNELS              13
 #define CH32_DMA2_NUM_CHANNELS              11
 
@@ -217,6 +223,7 @@
 
 /* Watchdogs attributes.*/
 #define CH32_HAS_IWDG                       TRUE
+#define CH32_IWDG_CLOCK                     CH32_LSICLK
 
 /* RNG attributes.*/
 #define CH32_HAS_RNG1                       TRUE
