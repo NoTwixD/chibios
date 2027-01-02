@@ -1723,6 +1723,7 @@ void usb_lld_enter_test_mode(hal_usb_driver_c *usbp, uint8_t selector) {
        the vendor does.*/
     memcpy(test_packet_buffer[USB_INDEX(usbp)], usb_test_packet,
            sizeof usb_test_packet);
+    usb_barrier();
     u->UEP_TX_DMA[3]   = (uint32_t)test_packet_buffer[USB_INDEX(usbp)];
     u->UEP[4].T_LEN    = (uint16_t)sizeof usb_test_packet;
     u->UEP[4].TX_CTRL  = (uint8_t)(USBHS_EP_TOG_DATA0 | USBHS_EP_RES_ACK);
