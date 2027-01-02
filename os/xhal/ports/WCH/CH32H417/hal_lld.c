@@ -101,7 +101,8 @@
 /**
  * @brief   Configures the clock tree as specified in @p xmcuconf.h.
  * @note    The other core must not be running from the flash or using a
- *          peripheral.
+ *          peripheral. The simplest way is to do this on the V3F before it
+ *          wakes the V5F, whose image then has @p CH32_NO_INIT set.
  *
  * @return              The operation result.
  * @retval false        if the clock tree has been configured.
