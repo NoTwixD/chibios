@@ -151,7 +151,9 @@ static bool i2c_lld_get_clock(hal_i2c_driver_c *i2cp,
 
 /**
  * @brief   Resets and configures the peripheral.
- * @note    An ongoing transfer is aborted and the lines are released.
+ * @note    An ongoing transfer is aborted and the lines are released. The
+ *          peripheral is left disabled, it is enabled by the next transfer,
+ *          see @p i2c_lld_is_busy().
  *
  * @param[in] i2cp      pointer to the @p hal_i2c_driver_c object
  * @param[in] ckcfgr    value of the CKCFGR register
@@ -183,7 +185,6 @@ static void i2c_lld_configure(hal_i2c_driver_c *i2cp, uint32_t ckcfgr) {
     dp->RTR  = ((freq * 300U) / 1000U) + 1U;
   }
 #endif
-  dp->CTLR1  = I2C_CTLR1_PE;
 }
 
 /**
@@ -229,6 +230,12 @@ static void i2c_lld_dma_disable(hal_i2c_driver_c *i2cp) {
  * @brief   Checks for a free bus.
  * @note    The function is called from a critical section, a busy bus is
  *          reported and not waited for.
+ * @note    The busy flag is set by a low line and is only cleared by a STOP
+ *          condition or by a reset. A slave still holding a line during a
+ *          reset of the peripheral releases it later without a STOP, the flag
+ *          would then stay set forever. For this reason the first transfer
+ *          after a reset repeats it and looks at the current state of the
+ *          lines, the peripheral stays disabled until they are found free.
  *
  * @param[in] i2cp      pointer to the @p hal_i2c_driver_c object
  * @return              The bus state.
@@ -238,6 +245,16 @@ static void i2c_lld_dma_disable(hal_i2c_driver_c *i2cp) {
  */
 static bool i2c_lld_is_busy(hal_i2c_driver_c *i2cp) {
   I2C_TypeDef *dp = i2cp->i2c;
+
+  if ((dp->CTLR1 & I2C_CTLR1_PE) == 0U) {
+    i2c_lld_configure(i2cp, dp->CKCFGR);
+    dp->CTLR1 = I2C_CTLR1_PE;
+    if ((dp->STAR2 & I2C_STAR2_BUSY) != 0U) {
+      dp->CTLR1 = 0U;
+      return true;
+    }
+    return false;
+  }
 
   return (bool)(((dp->CTLR1 & I2C_CTLR1_STOP) != 0U) ||
                 ((dp->STAR2 & I2C_STAR2_BUSY) != 0U));
