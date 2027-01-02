@@ -44,10 +44,10 @@
 #define ECDC_MAX_BLOCKS                     8190U
 
 /**
- * @brief   Time limit of a polled operation, 10 milliseconds.
+ * @brief   Time limit of a polled operation, in microseconds.
  * @note    The longest transfer takes less than one millisecond.
  */
-#define ECDC_POLL_TIMEOUT                   (CH32_HCLK / 100U)
+#define ECDC_POLL_TIMEOUT                   10000U
 
 /**
  * @brief   Time limit of a transfer with interrupt.

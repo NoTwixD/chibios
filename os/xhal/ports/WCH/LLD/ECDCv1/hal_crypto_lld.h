@@ -24,9 +24,12 @@
  *          concurrent stream gets @p CRY_ERR_BUSY. The only key is the
  *          transient AES key.
  *          Input and output can be the same buffer, other overlaps are not
- *          supported. The bus master of the unit is used when the output is
- *          aligned to 16 bytes, the alignment of the input does not matter.
- *          With another alignment the blocks are moved by the CPU, which is
+ *          supported. In codebook mode this also needs fragments that start
+ *          at a block boundary: a block completed by a fragment is written
+ *          whole, over input bytes that have not been read yet.
+ *          The bus master of the unit is used when the output is aligned to
+ *          16 bytes, the alignment of the input does not matter. With
+ *          another alignment the blocks are moved by the CPU, which is
  *          slower.
  *
  * @addtogroup HAL_CRYPTO
