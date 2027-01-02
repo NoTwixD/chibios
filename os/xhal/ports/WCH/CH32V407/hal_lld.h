@@ -604,8 +604,13 @@
 
 /**
  * @brief   I2S clock frequency from the USBHS PLL, zero if not available.
+ * @note    The PLL has no clock if its source is the HSE and the clock
+ *          initialization leaves the HSE off.
  */
-#if (CH32_USBHSPLL_AVAILABLE == TRUE) || defined(__DOXYGEN__)
+#if ((CH32_USBHSPLL_AVAILABLE == TRUE) &&                                   \
+     ((CH32_USBHSPLLSRC != CH32_USBHSPLLSRC_HSE) ||                         \
+      (CH32_HSE_ENABLED == TRUE) || (CH32_NO_INIT == TRUE))) ||             \
+    defined(__DOXYGEN__)
 #define CH32_I2SPLLCLK                      (480000000U / 4U)
 #else
 #define CH32_I2SPLLCLK                      0U
