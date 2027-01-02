@@ -44,9 +44,9 @@
  *   `make/ch32v407.make`, `make/ch32x035.make`, `make/ch570.make`,
  *   `make/ch572.make`, `make/ch582.make`, `make/ch585.make`,
  *   `make/ch587.make` or `make/ch592.make`. These tests supply their own
- *   tick handler and need no XHAL. Read `test_log` with the debugger. Clear `test_log.magic`
- *   before reset because `.noinit` can preserve a previous result if the
- *   new image fails before `main`.
+ *   tick handler and need no XHAL. Read `test_log` with the debugger. Clear
+ *   `test_log.magic` before reset because `.noinit` can preserve a previous
+ *   result if the new image fails before `main`.
  * - For a console, cross TX to RX, share ground and use 115200 8N1.
  *   At the CH32 receiver idle prompt send one byte within ten seconds.
  *   Check for failures or a skipped idle check. `+++ done` only marks
