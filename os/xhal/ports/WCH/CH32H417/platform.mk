@@ -45,7 +45,11 @@ include $(CHIBIOS)/os/xhal/ports/WCH/LLD/SDIOv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/SPIv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/TIMv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/USARTv1/driver.mk
-include $(CHIBIOS)/os/xhal/ports/WCH/LLD/USBFSv2/driver.mk
+
+# The device has a full speed and a high speed USB controller, each one with its
+# own driver. An image uses one of them: USBFSv2 or USBHSv2.
+CH32H417_USB_LLD ?= USBFSv2
+include $(CHIBIOS)/os/xhal/ports/WCH/LLD/$(CH32H417_USB_LLD)/driver.mk
 
 # Shared variables
 ALLCSRC += $(PLATFORMSRC)
