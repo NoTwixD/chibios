@@ -20,12 +20,15 @@
  * which is the core that starts after a reset and that wakes up this one.
  * The image is linked at 0x00010000 and programmed at 0x08010000.
  * The code runs from the flash, through the instruction cache.
+ * The last 8k of the shared SRAM are for the data exchanged by the two cores,
+ * the section .ipc.
  * The data is in the DTCM, whose first 512 bytes are the area of the
  * hardware stacking (CSR 0xBC4, reset value).
  * The functions in the section .itcm are copied to the ITCM by the startup
  * code.
  * The DMA controllers use the shared SRAM: the variables in the section
- * .shared, which are not initialized, go to its upper half.
+ * .shared, which are not initialized, and the private ones of the drivers go
+ * to its upper half.
  */
 
 MEMORY
@@ -39,9 +42,9 @@ MEMORY
     flash6 (rx) : org = 0x00000000, len = 0
     flash7 (rx) : org = 0x00000000, len = 0
     ram0   (wx) : org = 0x200C0200, len = 0x3FE00  /* DTCM, less 512 bytes  */
-    ram1   (wx) : org = 0x20140000, len = 256k  /* Shared SRAM, upper half */
+    ram1   (wx) : org = 0x20140000, len = 248k  /* Shared SRAM, upper half */
     ram2   (wx) : org = 0x200A0000, len = 128k  /* ITCM                  */
-    ram3   (wx) : org = 0x00000000, len = 0
+    ram3   (wx) : org = 0x2017E000, len = 8k   /* Shared SRAM, both cores */
     ram4   (wx) : org = 0x00000000, len = 0
     ram5   (wx) : org = 0x00000000, len = 0
     ram6   (wx) : org = 0x00000000, len = 0
@@ -66,12 +69,24 @@ REGION_ALIAS("DATA_RAM_LMA", flash0);
 REGION_ALIAS("BSS_RAM", ram0);
 REGION_ALIAS("HEAP_RAM", ram0);
 
+/* Data used by both the cores, not initialized. The two images must place the
+   same objects here in the same order: put them all in one structure.*/
+SECTIONS
+{
+    .ipc (NOLOAD) : ALIGN(32)
+    {
+        KEEP(*(.ipc .ipc.*))
+        . = ALIGN(4);
+    } > ram3
+}
+
 /* Before the generic rules, which take all the other variables.*/
 SECTIONS
 {
     .shared (NOLOAD) : ALIGN(32)
     {
         *(.shared .shared.*)
+        *(.bss.__eth_private_* .bss.__eth_shared_*)
         . = ALIGN(4);
     } > ram1
 }

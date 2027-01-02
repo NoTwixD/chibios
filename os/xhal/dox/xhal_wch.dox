@@ -20,6 +20,7 @@
  * |--------|------|---------|--------------------|--------------------------|-----------------|
  * | CH32V205R EVT | V3B | 32 bits | 256 / 32 | `RT-XHAL-CH32V205R-EVT` | SIOD1 PA9 / PA10 |
  * | CH32V407V EVT | V3V | 32 bits | 512 / 200 | `RT-XHAL-CH32V407V-EVT` | SIOD1 PA9 / PA10 |
+ * | CH32H417Q EVT | V5F | 32 bits | 896 / 255 | `RT-XHAL-CH32H417Q-EVT` | SIOD1 PB6 / PB7 |
  * | CH32X035F8U6 | V4C | 64 bits | 62 / 20 | `RT-XHAL-CH32X035F8U6` | SIOD2 PA2 / PA3 |
  * | WeAct CH592F | V4C | 64 bits | 448 / 26 | `RT-XHAL-WEACT-CH592F` | SIOD0 PB7 / PB4 |
  * | Generic CH582F | V4A | 64 bits | 448 / 32 | `RT-XHAL-CH582F` | SIOD0 PB7 / PB4 |
@@ -151,6 +152,16 @@
  *   512 KiB of flash. `ch32_clock_init()` halts with `ramsize` if the image is
  *   linked for RAM that the device has given to the flash. The flash above the
  *   zero wait part, up to 992 KiB, is not in the linker scripts.
+ * - **CH32H417** has two cores, a V3F and a V5F, each one with its own image
+ *   and its own copy of the HAL. The V3F starts after a reset and wakes the
+ *   V5F. One of them sets up the clocks and the pads, the other image is built
+ *   with the same clock settings and with `CH32_NO_INIT` set. The EVT
+ *   configuration multiplies 25 MHz by 16 for a 400 MHz V5F, `FPRE` divides it
+ *   by 4 for 100 MHz HCLK, which is also the clock of the V3F.
+ *   The demo runs on the V5F and its image is programmed at 0x08010000. It
+ *   needs an image of the V3F at 0x08000000 that wakes it, for example
+ *   `NIL-QINGKE-KERNEL-TEST` built with `make/ch32h417_v3f.make` and
+ *   `USE_V5F_IMAGE=0x10000`.
  * - **CH32V467** is the CH32V407 with 4 or 8 MiB of PSRAM in the package. It
  *   uses the same platform, drivers and linker scripts. Define `CH32V467RE`,
  *   `CH32V467VE` or `CH32V467WE` as the MCU type. The PSRAM supply takes the
@@ -766,6 +777,7 @@
  * |-----------------|---------------|
  * | [CH32V205 reference manual](https://github.com/ch32-riscv-ug/CH32V205) | Clocks 3, PFIC 9, GPIO 10, USART 17, USBHS 22, CAN 25, flash 27 |
  * | [CH32V407 reference manual](https://github.com/ch32-riscv-ug/CH32V407) | Clocks 3, PFIC 9, GPIO 10, flash 32 |
+ * | [CH32H417 reference manual](https://github.com/ch32-riscv-ug/CH32H417) | Clocks 3, PFIC 4, RTC 6, GPIO 9, flash 46 |
  * | [CH32X035 reference manual](https://github.com/openwch/ch32x035) | Clocks 3, PFIC 7, GPIO 8, USART 14, USBFS 18, flash 20 |
  * | [CH592](https://github.com/openwch/ch592) and [CH572/CH570](https://github.com/openwch/ch570) datasheets | Interrupts 3, safe access 4.2, GPIO 7, UART 9, USBFS 17 (CH592), 16 (CH572/CH570) |
  * | [CH583/CH582](https://github.com/openwch/ch583) datasheet | Interrupts 3, safe access 4.2, clocks 6, GPIO 7, UART 9 |
