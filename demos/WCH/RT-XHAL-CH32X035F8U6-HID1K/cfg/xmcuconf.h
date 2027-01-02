@@ -51,9 +51,17 @@
 #define CH32_IRQ_USART2_PRIORITY            6
 #define CH32_IRQ_USART3_PRIORITY            6
 #define CH32_IRQ_USART4_PRIORITY            6
+#define CH32_IRQ_ADC1_PRIORITY              6
 #define CH32_IRQ_I2C1_PRIORITY              6
 #define CH32_IRQ_SPI1_PRIORITY              6
 #define CH32_IRQ_USBFS_PRIORITY             5
+
+/*
+ * ADC driver system settings.
+ */
+#define CH32_ADC_USE_ADC1                   FALSE
+#define CH32_ADC_ADCPRE                     CH32_ADC_ADCPRE_DIV8
+#define CH32_ADC_ADC1_DMA_PRIORITY          2
 
 /*
  * GPT driver system settings.
@@ -100,6 +108,13 @@
 #define CH32_SIO_USE_USART8                 FALSE
 
 /*
+ * EFL driver system settings.
+ */
+#define CH32_EFL_REWRITABLE                 FALSE
+#define CH32_EFL_PROGRAM_TIMEOUT_US         25000U
+#define CH32_EFL_ERASE_TIMEOUT_US           75000U
+
+/*
  * SPI driver system settings.
  */
 #define CH32_SPI_USE_SPI1                   FALSE
@@ -115,5 +130,10 @@
 #define CH32_USB_USBFS_SOF_NOTIFY           TRUE
 #define CH32_USB_USBFS_BUFFERS_SIZE         64U
 #define CH32_USB_USBFS_WAKEUP_DURATION      8U
+
+/*
+ * WDG driver system settings.
+ */
+#define CH32_WDG_USE_IWDG                   FALSE
 
 #endif /* XMCUCONF_H */

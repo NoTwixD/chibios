@@ -25,8 +25,12 @@
 
 #define __CH585_XMCUCONF__
 
-/* 312 MHz PLL output divided by 4 or 6, in Hz.*/
+/* In Hz, 78 or 52 MHz on the CH585M and 96, 80, 78 or 60 MHz on the
+   CH587W.*/
 #define CH5_SYSCLK                          78000000U
+
+/* SPI unit, as master, CH587W only.*/
+#define CH5_SPI_USE_SPI0                    FALSE
 
 #define CH5_SIO_USE_UART0                   TRUE
 #define CH5_SIO_USE_UART1                   FALSE
@@ -41,8 +45,12 @@
 #define CH5_BLE_RADIO_USE_LE_2M             FALSE
 
 #define CH5_IRQ_RADIO_PRIORITY              3
+#define CH5_IRQ_SPI0_PRIORITY               5
 #define CH5_IRQ_UART_PRIORITY               5
 #define CH5_IRQ_GPIO_PRIORITY               6
 #define QINGKE_ST_IRQ_PRIORITY              4
+
+/* Watchdog, CH587W only.*/
+#define CH5_WDG_USE_WDOG                    FALSE
 
 #endif /* XMCUCONF_H */

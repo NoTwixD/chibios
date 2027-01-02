@@ -45,6 +45,14 @@
    whose bit does not read back.*/
 #define CH5_GPIO_SOFT_EDGES         FALSE
 
+/* Embedded flash attributes. The data flash follows the code flash in the
+   same memory.*/
+#define CH5_HAS_EFL                 TRUE
+#define CH5_CODE_FLASH_SIZE         (448U * 1024U)
+#define CH5_HAS_DATA_FLASH          TRUE
+#define CH5_DATA_FLASH_BASE         0x70000U
+#define CH5_DATA_FLASH_SIZE         (32U * 1024U)
+
 /* UART attributes.*/
 #define CH5_HAS_UART0               TRUE
 #define CH5_HAS_UART1               TRUE
@@ -60,11 +68,21 @@
 #define WCH_USBFS_SRAM_SIZE         (26U * 1024U)
 #define WCH_USBFS_DEBUG_PINS        FALSE
 
+/* SPI attributes. The pads are PA12 to PA15, as SCS, SCK, MOSI and MISO.
+   The DMA addresses are offsets into the SRAM, whose size limits them.*/
+#define CH5_HAS_SPI0                TRUE
+#define CH5_SPI_TYPE                592U
+#define CH5_SPI0_SCS_PAD            12U
+#define CH5_SPI_SRAM_SIZE           (26U * 1024U)
+
 /* Radio attributes. The type selects the register layout and the settings,
    the base address is the one of the memory that the radio can access.*/
 #define CH5_HAS_RADIO               TRUE
 #define CH5_RADIO_TYPE              592U
 #define CH5_RADIO_RAM_BASE          0x20000000U
+
+/* Watchdog attributes.*/
+#define CH5_HAS_WDOG                TRUE
 /** @} */
 
 #endif /* CH5_REGISTRY_H */
