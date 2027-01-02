@@ -30,6 +30,12 @@
 /* Driver local definitions.                                                 */
 /*===========================================================================*/
 
+/* Placement of the block buffer, for the devices whose DMA does not reach the
+   RAM of the variables.*/
+#if !defined(CH32_SDIO_BUFFERS_ATTR)
+#define CH32_SDIO_BUFFERS_ATTR
+#endif
+
 #define SDIO_ICR_ALL_FLAGS      (SDIO_ICR_CCRCFAILC | SDIO_ICR_DCRCFAILC |  \
                                  SDIO_ICR_CTIMEOUTC | SDIO_ICR_DTIMEOUTC |  \
                                  SDIO_ICR_TXUNDERRC | SDIO_ICR_RXOVERRC |   \
@@ -103,7 +109,8 @@ static const hal_sdc_config_t sdc_default_cfg = {
 };
 
 #if CH32_SDC_USE_SDIO || defined(__DOXYGEN__)
-static uint32_t sd1_buf[MMCSD_BLOCK_SIZE / sizeof (uint32_t)];
+static uint32_t sd1_buf[MMCSD_BLOCK_SIZE / sizeof (uint32_t)]
+                                                    CH32_SDIO_BUFFERS_ATTR;
 static uint32_t sd1_resp[1];
 #endif
 
