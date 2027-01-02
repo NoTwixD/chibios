@@ -196,6 +196,15 @@
 #if !defined(CH32_SPI3_TX_DMA_STREAM) || defined(__DOXYGEN__)
 #define CH32_SPI3_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 2, 67)
 #endif
+#define CH32_HAS_SPI4                   TRUE
+#define CH32_SPI4_SUPPORTS_I2S          FALSE
+#define CH32_SPI4_CLOCK                 CH32_HCLK
+#if !defined(CH32_SPI4_RX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_SPI4_RX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 3, 70)
+#endif
+#if !defined(CH32_SPI4_TX_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_SPI4_TX_DMA_STREAM         CH32_DMA_STREAM_ID_REQ(2, 4, 69)
+#endif
 
 /* ADC attributes. The sampling times are from 1.5 to 239.5 cycles. The settling
    of the triggers is the safe choice, the need for it has not been measured.*/
@@ -292,6 +301,18 @@
 #define USBFS_BASE                      0x40023400U
 #define WCH_USBFS_CH5                   FALSE
 #define WCH_USBFS_OTG                   TRUE
+
+/* The high speed controller, device mode, on PB8 (D+) and PB9 (D-): these are
+   also the debug wires, no debug probe can be connected while it is in use.
+   The variables of the V5F are in its private memory, so its buffers go to the
+   shared SRAM, where the ones of the V3F already are.*/
+#define CH32_HAS_USBHS                  TRUE
+#define CH32_USBHS_BASE                 0x40030000U
+#define CH32_HAS_USBHS2                 FALSE
+#if RISCV_QINGKE_STK_INDEX == 1
+#define WCH_USBHS_BUFFERS_ATTR          __attribute__((section(".shared")))
+#endif
+#define WCH_USBHS_BARRIER()             __asm__ volatile ("fence" : : : "memory")
 
 /* ETH attributes.*/
 #define CH32_HAS_ETH                    TRUE
