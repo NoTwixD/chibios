@@ -140,22 +140,39 @@ static void wspi_lld_start_dma(hal_wspi_driver_c *wspip, size_t n,
 }
 
 /**
- * @brief   Writes the registers of a command and starts it.
+ * @brief   Empties the FIFO and writes the registers of a command.
+ * @note    The FIFO threshold flag, and with it the DMA request, depends on
+ *          the direction: this must be done before the DMA is enabled.
  * @note    The unit does not start by itself, the start bit is required.
  *
  * @param[in] wspip     pointer to the @p hal_wspi_driver_c object
  * @param[in] cmdp      pointer to the command descriptor
  * @param[in] fmode     functional mode bits of the CCR register
  */
-static void wspi_lld_start_command(hal_wspi_driver_c *wspip,
-                                   const wspi_command_t *cmdp,
-                                   uint32_t fmode) {
+static void wspi_lld_set_command(hal_wspi_driver_c *wspip,
+                                 const wspi_command_t *cmdp,
+                                 uint32_t fmode) {
 
-  wspip->qspi->FCR = QSPI_FCR_ALL_FLAGS;
+  wspip->qspi->CR |= QSPI_CR_ABORT;
+  (void)halRegWaitAllClear32X(&wspip->qspi->CR, QSPI_CR_ABORT,
+                              QSPI_ABORT_TIMEOUT, NULL);
   wspip->qspi->ABR = cmdp->alt;
   wspip->qspi->CCR = cmdp->cmd | cmdp->cfg |
                      QSPI_CCR_DUMMY_CYCLES(cmdp->dummy) | fmode;
   wspip->qspi->AR  = cmdp->addr;
+
+  /* After the address: an abort of an idle unit sets the TCF flag, and the
+     TEF flag comes back while the old address is beyond the flash size.*/
+  wspip->qspi->FCR = QSPI_FCR_ALL_FLAGS;
+}
+
+/**
+ * @brief   Starts the command in the registers.
+ *
+ * @param[in] wspip     pointer to the @p hal_wspi_driver_c object
+ */
+static void wspi_lld_go(hal_wspi_driver_c *wspip) {
+
   wspip->qspi->CR |= QSPI_CR_TCIE | QSPI_CR_TEIE | QSPI_CR_START;
 }
 
@@ -375,7 +392,8 @@ void wspi_lld_serve_interrupt(hal_wspi_driver_c *wspip) {
 void wspi_lld_command(hal_wspi_driver_c *wspip, const wspi_command_t *cmdp) {
 
   wspip->qspi->DLR = 0U;
-  wspi_lld_start_command(wspip, cmdp, 0U);
+  wspi_lld_set_command(wspip, cmdp, 0U);
+  wspi_lld_go(wspip);
 }
 
 /**
@@ -392,8 +410,9 @@ void wspi_lld_send(hal_wspi_driver_c *wspip, const wspi_command_t *cmdp,
                    size_t n, const uint8_t *txbuf) {
 
   wspip->qspi->DLR = n - 1U;
+  wspi_lld_set_command(wspip, cmdp, 0U);
   wspi_lld_start_dma(wspip, n, txbuf, CH32_DMA_CR_DIR_M2P);
-  wspi_lld_start_command(wspip, cmdp, 0U);
+  wspi_lld_go(wspip);
 }
 
 /**
@@ -410,8 +429,9 @@ void wspi_lld_receive(hal_wspi_driver_c *wspip, const wspi_command_t *cmdp,
                       size_t n, uint8_t *rxbuf) {
 
   wspip->qspi->DLR = n - 1U;
+  wspi_lld_set_command(wspip, cmdp, QSPI_CCR_FMODE_READ);
   wspi_lld_start_dma(wspip, n, rxbuf, CH32_DMA_CR_DIR_P2M);
-  wspi_lld_start_command(wspip, cmdp, QSPI_CCR_FMODE_READ);
+  wspi_lld_go(wspip);
 }
 
 #if (WSPI_SUPPORTS_MEMMAP == TRUE) || defined(__DOXYGEN__)
