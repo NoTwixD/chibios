@@ -239,6 +239,23 @@ static bool ecdc_keystream(cry_operation_t *op, uint32_t *ks) {
 
 #if (CH32_CRY_ECDC_DMA_THRESHOLD > 0) || defined(__DOXYGEN__)
 /**
+ * @brief   Checks if the bus master of the unit can use a buffer.
+ * @details The address must be a multiple of 32 also for the input. With
+ *          another one the unit sometimes processes zeros instead of the
+ *          last bytes before a multiple of 32, without an error.
+ *
+ * @param[in] p         pointer to the buffer
+ * @param[in] size      size of the buffer, in bytes
+ * @return              The check result.
+ */
+static inline bool ecdc_is_dma_buffer(const uint8_t *p, size_t size) {
+  uint32_t offset = (uint32_t)p - CH32_ECDC1_RAM_BASE;
+
+  return (((uint32_t)p & 31U) == 0U) && (offset < CH32_ECDC1_RAM_SIZE) &&
+         (size <= (CH32_ECDC1_RAM_SIZE - offset));
+}
+
+/**
  * @brief   Processes blocks through the bus master of the unit.
  * @details The unit writes 32 bytes at a time: with an odd number of blocks
  *          it writes 16 bytes after the end of the output, and it ignores the
@@ -246,7 +263,7 @@ static bool ecdc_keystream(cry_operation_t *op, uint32_t *ks) {
  *
  * @param[in,out] op    operation context
  * @param[in] n         number of blocks, even, up to @p ECDC_MAX_BLOCKS
- * @param[in] in        input buffer
+ * @param[in] in        input buffer, aligned to 32 bytes
  * @param[out] out      output buffer, aligned to 32 bytes
  * @return              The operation status.
  * @retval false        if the blocks have been processed.
@@ -317,10 +334,12 @@ static bool ecdc_process(cry_operation_t *op, size_t n, const uint8_t *in,
     unsigned i;
 
 #if CH32_CRY_ECDC_DMA_THRESHOLD > 0
-    /* If the output is aligned to 16 bytes only then the first block goes
-       through the registers, and so does the last one of an odd number.*/
+    /* If both the buffers are 16 bytes after a multiple of 32 then the first
+       block goes through the registers, and so does the last one of an odd
+       number.*/
     if (((n * ECDC_BLOCK_SIZE) >= (size_t)CH32_CRY_ECDC_DMA_THRESHOLD) &&
-        (n >= 2U) && (((uint32_t)out & 31U) == 0U)) {
+        (n >= 2U) && ecdc_is_dma_buffer(in, n * ECDC_BLOCK_SIZE) &&
+        ecdc_is_dma_buffer(out, n * ECDC_BLOCK_SIZE)) {
       done = (n > ECDC_MAX_BLOCKS) ? ECDC_MAX_BLOCKS : (n & ~(size_t)1U);
       if (ecdc_transfer(op, (uint32_t)done, in, out)) {
         return true;

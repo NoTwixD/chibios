@@ -27,10 +27,10 @@
  *          supported. In codebook mode this also needs fragments that start
  *          at a block boundary: a block completed by a fragment is written
  *          whole, over input bytes that have not been read yet.
- *          The bus master of the unit is used when the output is aligned to
- *          16 bytes, the alignment of the input does not matter. With
- *          another alignment the blocks are moved by the CPU, which is
- *          slower.
+ *          The bus master of the unit is used when both the buffers are
+ *          aligned to 32 bytes, or are both 16 bytes after such an address,
+ *          and are in the memory that it reaches. Any other buffer can be
+ *          used, the blocks are then moved by the CPU, which is slower.
  *
  * @addtogroup HAL_CRYPTO
  * @{
@@ -91,6 +91,10 @@
 
 #if CH32_CRY_USE_ECDC1 && !CH32_HAS_ECDC1
 #error "ECDC1 not present in the selected device"
+#endif
+
+#if !defined(CH32_ECDC1_RAM_BASE) || !defined(CH32_ECDC1_RAM_SIZE)
+#error "CH32_ECDC1_RAM_xxx not defined in registry"
 #endif
 
 #if !CH32_CRY_USE_ECDC1

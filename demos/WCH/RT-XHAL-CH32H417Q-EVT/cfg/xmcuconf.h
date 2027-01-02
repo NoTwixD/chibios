@@ -74,6 +74,7 @@
 #define CH32_IRQ_CAN1_PRIORITY              14
 #define CH32_IRQ_CAN2_PRIORITY              14
 #define CH32_IRQ_CAN3_PRIORITY              14
+#define CH32_IRQ_ECDC_PRIORITY              14
 #define CH32_IRQ_RTC_PRIORITY               14
 #define CH32_IRQ_ETH_PRIORITY               14
 #define CH32_IRQ_USART1_PRIORITY            14
@@ -104,6 +105,13 @@
 #define CH32_CAN_USE_CAN1                   FALSE
 #define CH32_CAN_USE_CAN2                   FALSE
 #define CH32_CAN_USE_CAN3                   FALSE
+
+/*
+ * CRY driver system settings.
+ */
+#define CH32_CRY_USE_ECDC1                  FALSE
+#define CH32_CRY_ECDC_DMA_THRESHOLD         64
+#define CH32_CRY_ECDC_IRQ_THRESHOLD         1024
 
 /*
  * DAC driver system settings.
