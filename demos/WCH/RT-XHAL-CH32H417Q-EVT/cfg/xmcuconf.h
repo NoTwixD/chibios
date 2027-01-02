@@ -77,6 +77,8 @@
 #define CH32_IRQ_ECDC_PRIORITY              14
 #define CH32_IRQ_RTC_PRIORITY               14
 #define CH32_IRQ_ETH_PRIORITY               14
+#define CH32_IRQ_QSPI1_PRIORITY             14
+#define CH32_IRQ_QSPI2_PRIORITY             14
 #define CH32_IRQ_USART1_PRIORITY            14
 #define CH32_IRQ_USART2_PRIORITY            14
 #define CH32_IRQ_USART3_PRIORITY            14
@@ -241,5 +243,15 @@
  * WDG driver system settings.
  */
 #define CH32_WDG_USE_IWDG                   FALSE
+
+/*
+ * WSPI driver system settings.
+ */
+#define CH32_WSPI_USE_QSPI1                 FALSE
+#define CH32_WSPI_USE_QSPI2                 FALSE
+#define CH32_WSPI_QSPI1_PRESCALER_VALUE     4
+#define CH32_WSPI_QSPI2_PRESCALER_VALUE     4
+#define CH32_WSPI_QSPI1_DMA_PRIORITY        1
+#define CH32_WSPI_QSPI2_DMA_PRIORITY        1
 
 #endif /* XMCUCONF_H */
