@@ -19,6 +19,8 @@
  * mapped at address zero, where this core starts after a reset, images are
  * linked there and programmed at 0x08000000. The flash from 64k up is left
  * to the image of the V5F, see CH32H417_V5F.ld.
+ * The last 8k of the shared SRAM are for the data exchanged by the two cores,
+ * the section .ipc.
  * The data is in the lower half of the shared SRAM, the upper one is for the
  * V5F.
  * The two cores share the flash and the V5F goes first. Measured at 25MHz: the
@@ -41,7 +43,7 @@ MEMORY
     ram0   (wx) : org = 0x20100000, len = 256k  /* Shared SRAM, lower half */
     ram1   (wx) : org = 0x00000000, len = 0
     ram2   (wx) : org = 0x00000000, len = 0
-    ram3   (wx) : org = 0x00000000, len = 0
+    ram3   (wx) : org = 0x2017E000, len = 8k   /* Shared SRAM, both cores */
     ram4   (wx) : org = 0x00000000, len = 0
     ram5   (wx) : org = 0x00000000, len = 0
     ram6   (wx) : org = 0x00000000, len = 0
@@ -65,6 +67,17 @@ REGION_ALIAS("DATA_RAM", ram0);
 REGION_ALIAS("DATA_RAM_LMA", flash0);
 REGION_ALIAS("BSS_RAM", ram0);
 REGION_ALIAS("HEAP_RAM", ram0);
+
+/* Data used by both the cores, not initialized. The two images must place the
+   same objects here in the same order: put them all in one structure.*/
+SECTIONS
+{
+    .ipc (NOLOAD) : ALIGN(32)
+    {
+        KEEP(*(.ipc .ipc.*))
+        . = ALIGN(4);
+    } > ram3
+}
 
 /* Generic rules inclusion */
 INCLUDE rules.ld
