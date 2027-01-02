@@ -81,6 +81,7 @@
 /*
  * IRQ system settings.
  */
+#define CH32_IRQ_RTC_PRIORITY               ${doc.CH32_IRQ_RTC_PRIORITY!"6"}
 #define CH32_IRQ_EXTI0_PRIORITY             ${doc.CH32_IRQ_EXTI0_PRIORITY!"6"}
 #define CH32_IRQ_EXTI1_PRIORITY             ${doc.CH32_IRQ_EXTI1_PRIORITY!"6"}
 #define CH32_IRQ_EXTI2_PRIORITY             ${doc.CH32_IRQ_EXTI2_PRIORITY!"6"}
@@ -222,6 +223,13 @@
 #define CH32_SIO_USE_USART8                 ${doc.CH32_SIO_USE_USART8!"FALSE"}
 #define CH32_SIO_USE_USART9                 ${doc.CH32_SIO_USE_USART9!"FALSE"}
 #define CH32_SIO_USE_USART10                ${doc.CH32_SIO_USE_USART10!"FALSE"}
+
+/*
+ * EFL driver system settings.
+ */
+#define CH32_EFL_REWRITABLE                 ${doc.CH32_EFL_REWRITABLE!"FALSE"}
+#define CH32_EFL_PROGRAM_TIMEOUT_US         ${doc.CH32_EFL_PROGRAM_TIMEOUT_US!"25000U"}
+#define CH32_EFL_ERASE_TIMEOUT_US           ${doc.CH32_EFL_ERASE_TIMEOUT_US!"75000U"}
 
 /*
  * I2S driver system settings.
