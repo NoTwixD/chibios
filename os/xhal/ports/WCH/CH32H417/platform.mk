@@ -37,6 +37,7 @@ include $(CHIBIOS)/os/xhal/ports/WCH/LLD/DACv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/HSEMv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/IPCv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/IWDGv1/driver.mk
+include $(CHIBIOS)/os/xhal/ports/WCH/LLD/QSPIv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/RNGv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/RTCv1/driver.mk
 include $(CHIBIOS)/os/xhal/ports/WCH/LLD/SPIv1/driver.mk

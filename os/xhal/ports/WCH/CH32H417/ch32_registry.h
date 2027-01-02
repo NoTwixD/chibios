@@ -249,6 +249,22 @@
 #define CH32_HAS_IWDG                   TRUE
 #define CH32_IWDG_CLOCK                 CH32_LSICLK
 
+/* QSPI attributes. All the DMA streams are used by defaults of other drivers,
+   these are shared with ADC2 and the first DAC channel.*/
+#define CH32_QSPI_SCK_MAX               75000000U
+#define CH32_HAS_QSPI1                  TRUE
+#define CH32_QSPI1_CLOCK                CH32_HCLK
+#define CH32_QSPI1_MAPPED_BASE          0x90000000U
+#if !defined(CH32_QSPI1_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_QSPI1_DMA_STREAM           CH32_DMA_STREAM_ID_REQ(1, 6, 71)
+#endif
+#define CH32_HAS_QSPI2                  TRUE
+#define CH32_QSPI2_CLOCK                CH32_HCLK
+#define CH32_QSPI2_MAPPED_BASE          0x70000000U
+#if !defined(CH32_QSPI2_DMA_STREAM) || defined(__DOXYGEN__)
+#define CH32_QSPI2_DMA_STREAM           CH32_DMA_STREAM_ID_REQ(2, 5, 72)
+#endif
+
 /* RNG attributes.*/
 #define CH32_HAS_RNG1                   TRUE
 
