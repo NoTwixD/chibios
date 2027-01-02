@@ -507,6 +507,19 @@
  *   can be programmed again. The interrupts are disabled for a page, up to
  *   15 ms, or a sector erase, up to 50 ms (datasheet maximum, 1 ms and 2 ms
  *   minimum).
+ * - **EFLv1 on the CH32H417** has 8 KiB sectors and is used from the V3F only,
+ *   the core that starts first. A fast page program hangs the whole device if
+ *   the other core runs from the flash and reads it in the meantime, so the
+ *   whole pages are programmed by half words by default. This takes about
+ *   250 ms for 4 KiB with HCLK at 100 MHz. The V5F is only delayed, by a few
+ *   milliseconds during a sector erase. `CH32_EFL_USE_PAGE_PROGRAM` enables
+ *   the fast mode, the V5F must not use the flash then, for example because it
+ *   has not been started yet. The V5F has an instruction cache: it must
+ *   discard it before it executes code that the V3F has changed.
+ *   TODO: the driver on the V5F, it can reorder the writes to the flash and
+ *   the accesses to the registers. The use from both cores, and the fast mode
+ *   while both run, need a lock-out of the other core, like the one of the
+ *   RP2040 and RP2350.
  *
  * @section wch_radio Using the CH5xx Bluetooth LE radio
  *
