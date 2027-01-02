@@ -178,6 +178,19 @@
 #define CH32_I2C_USE_I2C2                   FALSE
 #define CH32_I2C_USE_I2C3                   FALSE
 #define CH32_I2C_USE_I2C4                   FALSE
+#define CH32_I2C_I2C1_DMA_PRIORITY          1
+#define CH32_I2C_I2C2_DMA_PRIORITY          1
+#define CH32_I2C_I2C3_DMA_PRIORITY          1
+#define CH32_I2C_I2C4_DMA_PRIORITY          1
+#define CH32_I2C1_RX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(1, 7, 74)
+#define CH32_I2C1_TX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(1, 8, 73)
+#define CH32_I2C2_RX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(2, 7, 76)
+#define CH32_I2C2_TX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(2, 8, 75)
+#define CH32_I2C3_RX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(1, 7, 78)
+#define CH32_I2C3_TX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(1, 8, 77)
+#define CH32_I2C4_RX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(2, 7, 80)
+#define CH32_I2C4_TX_DMA_STREAM             CH32_DMA_STREAM_ID_REQ(2, 8, 79)
+#define CH32_I2C_DMA_ERROR_HOOK(i2cp)       chSysHalt("DMA failure")
 
 /*
  * I2S driver system settings.
@@ -313,5 +326,6 @@
 #define CH32_WSPI_QSPI2_DMA_PRIORITY        1
 #define CH32_QSPI1_DMA_STREAM               CH32_DMA_STREAM_ID_REQ(1, 6, 71)
 #define CH32_QSPI2_DMA_STREAM               CH32_DMA_STREAM_ID_REQ(2, 5, 72)
+#define CH32_WSPI_DMA_ERROR_HOOK(wspip)     chSysHalt("DMA failure")
 
 #endif /* XMCUCONF_H */

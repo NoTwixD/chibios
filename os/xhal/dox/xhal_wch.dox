@@ -452,9 +452,12 @@
  *   `CH32_SPI_SPI1_DMA_PRIORITY` above the priority of the other channels in
  *   order to make a loss less likely.
  * - **I2Cv1** is a master, up to 400 kHz, on the V205 as `I2CD1` and `I2CD2`,
- *   on the V407 and the X035 as `I2CD1`. I2C1 takes the DMA1 channels 6 and 7,
- *   I2C2 the channels 4 and 5, which are those of SPI2. The lines need external
- *   pull-up resistors. The pads are open drain alternate outputs, on the V205
+ *   on the V407 and the X035 as `I2CD1`, on the H417 as `I2CD1` to `I2CD4`.
+ *   I2C1 takes the DMA1 channels 6 and 7, I2C2 the channels 4 and 5, which are
+ *   those of SPI2. On the H417 the channels are settings in `xmcuconf.h`: I2C3
+ *   has the default channels of I2C1 and I2C4 those of I2C2, change them in
+ *   order to use the units together. The lines need external pull-up resistors.
+ *   The pads are open drain alternate outputs, on the V205
  *   with AF7. The X035 has no open drain pads, there the pads are push-pull
  *   alternate outputs as in the WCH examples, PA10 for SCL and PA11 for SDA
  *   without a remap. The V205 has the interrupt priorities 0 to 3 only, set
