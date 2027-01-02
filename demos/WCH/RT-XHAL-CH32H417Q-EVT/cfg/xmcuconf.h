@@ -185,6 +185,12 @@
 #define CH32_ICU_USE_TIM12                  FALSE
 
 /*
+ * PAL driver system settings.
+ */
+#define CH32_PAL_USE_EXTI0_7                TRUE
+#define CH32_PAL_USE_EXTI8_15               TRUE
+
+/*
  * PWM driver system settings.
  */
 #define CH32_PWM_USE_TIM1                   FALSE
