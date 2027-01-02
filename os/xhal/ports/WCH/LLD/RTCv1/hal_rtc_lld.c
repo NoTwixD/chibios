@@ -129,6 +129,9 @@ static void rtc_exit_config(hal_rtc_driver_c *rtcp) {
  * @note    The prescaler is reloaded one RTC clock cycle before the counter
  *          is incremented. A pair read in that cycle is one second behind,
  *          it is read again until the cycle is over.
+ * @note    A read of the prescaler that falls on a change of its value can
+ *          return a number that was never in it, both values are accepted only
+ *          if they are read twice.
  *
  * @param[in] rtcp      pointer to the @p hal_rtc_driver_c object
  * @param[in] prer      prescaler reload value, zero accepts any pair
@@ -139,16 +142,15 @@ static void rtc_exit_config(hal_rtc_driver_c *rtcp) {
  */
 static uint32_t rtc_read_counter(hal_rtc_driver_c *rtcp, uint32_t prer,
                                  uint32_t *divp) {
-  uint32_t cnt, div, divh;
+  uint32_t cnt, div;
 
   do {
     syssts_t sts = chSysGetStatusAndLockX();
 
     do {
-      cnt  = (rtcp->rtc->CNTH << 16) | rtcp->rtc->CNTL;
-      divh = rtcp->rtc->DIVH;
-      div  = (divh << 16) | rtcp->rtc->DIVL;
-    } while ((divh != rtcp->rtc->DIVH) ||
+      cnt = (rtcp->rtc->CNTH << 16) | rtcp->rtc->CNTL;
+      div = (rtcp->rtc->DIVH << 16) | rtcp->rtc->DIVL;
+    } while ((div != ((rtcp->rtc->DIVH << 16) | rtcp->rtc->DIVL)) ||
              (cnt != ((rtcp->rtc->CNTH << 16) | rtcp->rtc->CNTL)));
 
     chSysRestoreStatusX(sts);
