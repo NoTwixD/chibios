@@ -18,9 +18,10 @@
  * @file    USBHSv2/wch_usbhs.h
  * @brief   WCH USBHS (second generation) registers layout header.
  * @details Device mode registers of the high speed USB controller of the
- *          CH32V205, as described in its reference manual, chapter 22. Other
- *          WCH devices have a controller of the same name, their manuals
- *          have not been checked against this layout.
+ *          CH32V205, as described in its reference manual, chapter 22. The
+ *          driver has been used with it on the CH32V407 and CH32H417 too.
+ *          Other WCH devices have a controller of the same name, their
+ *          manuals have not been checked against this layout.
  * @note    This is not the USBHS controller of CH32V305/V307, which has a
  *          different registers model.
  *

@@ -19,7 +19,7 @@
  * @brief   WCH USBHS (second generation) USB subsystem low level driver
  *          header.
  * @details Device mode driver for the high speed USB controller of CH32V205,
- *          CH32V407 and related devices. The controller operates at high
+ *          CH32V407, CH32H417 and related devices. The controller operates at high
  *          speed or at full speed and transfers packets directly from and to
  *          RAM: the driver gives it one buffer per endpoint direction, taken
  *          from a static pool, and copies the packets between those buffers

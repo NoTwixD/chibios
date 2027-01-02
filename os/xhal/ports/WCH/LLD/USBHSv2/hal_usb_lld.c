@@ -129,6 +129,26 @@
 /** @} */
 
 /**
+ * @brief   Attributes of the buffers the controller accesses.
+ * @details Defined in the registry of the devices where the controller does
+ *          not reach the RAM of the variables.
+ */
+#if !defined(WCH_USBHS_BUFFERS_ATTR) || defined(__DOXYGEN__)
+#define WCH_USBHS_BUFFERS_ATTR
+#endif
+
+/**
+ * @brief   Orders the accesses to the buffers and to the registers.
+ * @details Defined in the registry of the devices with a core that can
+ *          complete them in another order.
+ */
+#if !defined(WCH_USBHS_BARRIER) || defined(__DOXYGEN__)
+#define WCH_USBHS_BARRIER()
+#endif
+
+#define usb_barrier()                       WCH_USBHS_BARRIER()
+
+/**
  * @brief   Toggle field for a data PID.
  */
 #define USBHS_EP_TOG(pid)                                                   \
@@ -206,7 +226,8 @@ static const USBEndpointConfig ep0config[USB_INSTANCES] = {
  * @note    The controller has a single buffer for SETUP packets, OUT data
  *          and IN data of endpoint zero.
  */
-static uint32_t ep0_buffer[USB_INSTANCES][EP0_MAX_SIZE / 4U];
+static uint32_t ep0_buffer[USB_INSTANCES][EP0_MAX_SIZE / 4U]
+                                                    WCH_USBHS_BUFFERS_ATTR;
 
 /**
  * @brief   Copy of an OUT packet of endpoint zero.
@@ -220,7 +241,8 @@ static uint8_t ep0_snapshot[USB_INSTANCES][EP0_MAX_SIZE];
  * @brief   Buffers pool of the other endpoints.
  * @note    The controller requires buffers aligned to four bytes.
  */
-static uint32_t ep_buffers[USB_INSTANCES][CH32_USB_USBHS_BUFFERS_SIZE / 4U];
+static uint32_t ep_buffers[USB_INSTANCES][CH32_USB_USBHS_BUFFERS_SIZE / 4U]
+                                                    WCH_USBHS_BUFFERS_ATTR;
 
 #if (CH32_USB_USBHS_HIGH_SPEED == TRUE) || defined(__DOXYGEN__)
 /**
@@ -241,7 +263,8 @@ static const uint8_t usb_test_packet[53] = {
  *          not used: its content belongs to the endpoints.
  */
 static uint32_t
-test_packet_buffer[USB_INSTANCES][(sizeof usb_test_packet + 3U) / 4U];
+test_packet_buffer[USB_INSTANCES][(sizeof usb_test_packet + 3U) / 4U]
+                                                    WCH_USBHS_BUFFERS_ATTR;
 #endif
 
 /*===========================================================================*/
@@ -476,6 +499,7 @@ static void usb_prepare_in(hal_usb_driver_c *usbp, usbep_t ep) {
   sidep->next_pid ^= 1U;
   sidep->armed = true;
 
+  usb_barrier();
   u->UEP[ep].T_LEN   = (uint16_t)n;
   usb_count_in_nak(usbp, ep, u->UEP[ep].TX_CTRL);
   u->UEP[ep].TX_CTRL = (uint8_t)(USBHS_EP_KEEP_FLAGS | USBHS_EP_TOG(pid) |
@@ -530,6 +554,7 @@ static void usb_prepare_out(hal_usb_driver_c *usbp, usbep_t ep) {
   }
 
   sidep->armed = true;
+  usb_barrier();
   ctrl = (uint8_t)(USBHS_EP_KEEP_FLAGS | USBHS_EP_TOG(sidep->next_pid));
   u->UEP[ep].RX_CTRL = (uint8_t)(ctrl | (sidep->halted ? USBHS_EP_RES_STALL :
                                                          USBHS_EP_RES_ACK));
@@ -623,6 +648,7 @@ static void usb_serve_out(hal_usb_driver_c *usbp, usbep_t ep, uint8_t rxctrl) {
   if (match) {
     /* Size received, never more than what was asked or than the endpoint
        buffer can hold.*/
+    usb_barrier();
     oesp = epcp->out_state;
     n = (size_t)u->UEP_RX[ep].RX_LEN;
     if (n > oesp->rxsize) {
@@ -637,6 +663,7 @@ static void usb_serve_out(hal_usb_driver_c *usbp, usbep_t ep, uint8_t rxctrl) {
          superseded and its destination is left untouched, the caller
          serves the SETUP packet.*/
       memcpy(ep0_snapshot[USB_INDEX(usbp)], sidep->buf, n);
+      usb_barrier();
       if ((u->UEP[0].RX_CTRL & USBHS_EP_R_SETUP_IS) != 0U) {
         return;
       }
@@ -665,6 +692,7 @@ static void usb_serve_out(hal_usb_driver_c *usbp, usbep_t ep, uint8_t rxctrl) {
 
   /* The event is acknowledged. The controller has already stopped accepting
      packets on this endpoint, it does that after each one.*/
+  usb_barrier();
   sidep->armed = false;
   u->UEP[ep].RX_CTRL = (uint8_t)(USBHS_EP_TOG(sidep->next_pid) |
                                  usb_idle_response(sidep));
@@ -754,8 +782,10 @@ static void usb_serve_ep0(hal_usb_driver_c *usbp) {
 
   /* The new request supersedes any unarmed reply.*/
   usb_ep0_end_deferral(usbp);
+  usb_barrier();
   memcpy(usbp->setup_pkt, ep0_buffer[USB_INDEX(usbp)],
          sizeof usbp->setup_pkt);
+  usb_barrier();
 
   /* The end of the last IN packet of a control transfer and the next SETUP
      packet are often pending together, the former is served first. A
